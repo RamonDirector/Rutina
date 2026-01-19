@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Entrenamiento - 5 Días</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-card-hover: #1a1a25;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --accent-legs: #ff6b35;
+            --accent-push: #00d4aa;
+            --accent-pull: #7c3aed;
+            --accent-upper: #f59e0b;
+            --border-subtle: rgba(255,255,255,0.08);
+            --glow-legs: rgba(255,107,53,0.3);
+            --glow-push: rgba(0,212,170,0.3);
+            --glow-pull: rgba(124,58,237,0.3);
+            --glow-upper: rgba(245,158,11,0.3);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(ellipse at 20% 0%, rgba(255,107,53,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(124,58,237,0.08) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 3rem 0 4rem;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-legs), var(--accent-push), var(--accent-pull));
+            border-radius: 2px;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            letter-spacing: 4px;
+            line-height: 1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #a0a0b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Quick Stats */
+        .quick-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-push);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Key Notes Section */
+        .key-notes {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .key-notes h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .key-notes h2 svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent-push);
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .note-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .note-card:hover {
+            background: rgba(255,255,255,0.04);
+            transform: translateY(-2px);
+        }
+
+        .note-card h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .note-card h3 .icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .note-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .note-card.rir h3 .icon { background: var(--accent-legs); }
+        .note-card.warmup h3 .icon { background: var(--accent-push); }
+        .note-card.weight h3 .icon { background: var(--accent-pull); }
+
+        /* Day Cards */
+        .days-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .day-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .day-card:hover {
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .day-header {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .day-header:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .day-info {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .day-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            line-height: 1;
+            min-width: 70px;
+        }
+
+        .day-card.legs .day-number { color: var(--accent-legs); }
+        .day-card.push .day-number { color: var(--accent-push); }
+        .day-card.pull .day-number { color: var(--accent-pull); }
+        .day-card.upper .day-number { color: var(--accent-upper); }
+
+        .day-details h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .day-details .muscles {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .day-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.05);
+            padding: 0.4rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        .meta-item svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0.7;
+        }
+
+        .toggle-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-icon svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .day-card.open .toggle-icon svg {
+            transform: rotate(180deg);
+        }
+
+        /* Exercise List */
+        .exercise-list {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .day-card.open .exercise-list {
+            max-height: 2000px;
+        }
+
+        .exercises-inner {
+            padding: 0 2rem 2rem;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .exercise-item {
+            display: flex;
+            gap: 1.25rem;
+            padding: 1.25rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-item:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .exercise-illustration {
+            width: 80px;
+            height: 80px;
+            min-width: 80px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-card.legs .exercise-illustration { border: 1px solid rgba(255,107,53,0.2); }
+        .day-card.push .exercise-illustration { border: 1px solid rgba(0,212,170,0.2); }
+        .day-card.pull .exercise-illustration { border: 1px solid rgba(124,58,237,0.2); }
+        .day-card.upper .exercise-illustration { border: 1px solid rgba(245,158,11,0.2); }
+
+        .exercise-illustration svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .day-card.legs .exercise-illustration svg { color: var(--accent-legs); }
+        .day-card.push .exercise-illustration svg { color: var(--accent-push); }
+        .day-card.pull .exercise-illustration svg { color: var(--accent-pull); }
+        .day-card.upper .exercise-illustration svg { color: var(--accent-upper); }
+
+        .exercise-content {
+            flex: 1;
+        }
+
+        .exercise-content h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .exercise-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .spec-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.05);
+            color: var(--text-secondary);
+        }
+
+        .spec-badge svg {
+            width: 12px;
+            height: 12px;
+            opacity: 0.7;
+        }
+
+        .exercise-tip {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            padding-left: 0.75rem;
+            border-left: 2px solid var(--border-subtle);
+        }
+
+        .day-card.legs .exercise-tip { border-color: var(--accent-legs); }
+        .day-card.push .exercise-tip { border-color: var(--accent-push); }
+        .day-card.pull .exercise-tip { border-color: var(--accent-pull); }
+        .day-card.upper .exercise-tip { border-color: var(--accent-upper); }
+
+        /* Week Overview */
+        .week-overview {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .week-day {
+            text-align: center;
+            padding: 1rem 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .week-day:hover {
+            transform: translateY(-2px);
+        }
+
+        .week-day.legs { border-bottom: 3px solid var(--accent-legs); }
+        .week-day.push { border-bottom: 3px solid var(--accent-push); }
+        .week-day.pull { border-bottom: 3px solid var(--accent-pull); }
+        .week-day.upper { border-bottom: 3px solid var(--accent-upper); }
+
+        .week-day .day-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+        }
+
+        .week-day.legs .day-num { color: var(--accent-legs); }
+        .week-day.push .day-num { color: var(--accent-push); }
+        .week-day.pull .day-num { color: var(--accent-pull); }
+        .week-day.upper .day-num { color: var(--accent-upper); }
+
+        .week-day .day-type {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .day-header {
+                padding: 1rem 1.25rem;
+                flex-wrap: wrap;
+            }
+
+            .day-meta {
+                width: 100%;
+                justify-content: flex-start;
+                margin-top: 0.5rem;
+            }
+
+            .exercises-inner {
+                padding: 0 1.25rem 1.5rem;
+            }
+
+            .exercise-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .exercise-illustration {
+                margin: 0 auto;
+            }
+
+            .exercise-tip {
+                border-left: none;
+                border-top: 2px solid var(--border-subtle);
+                padding-left: 0;
+                padding-top: 0.75rem;
+                text-align: left;
+            }
+
+            .week-overview {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 0.25rem;
+            }
+
+            .week-day {
+                padding: 0.75rem 0.25rem;
+            }
+
+            .week-day .day-type {
+                font-size: 0.5rem;
+            }
+
+            .quick-stats {
+                gap: 1rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .day-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .exercise-list {
+                max-height: none !important;
+            }
+
+            .toggle-icon {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                Programa Personalizado
+            </div>
+            <h1>RUTINA 5 DÍAS</h1>
+            <p class="subtitle" style="margin-bottom: 1rem;">Plan de hipertrofia con enfoque en tren inferior, empuje, tracción y tren superior</p>
+            <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, rgba(0,212,170,0.15), rgba(124,58,237,0.15)); border: 1px solid rgba(0,212,170,0.3); padding: 0.6rem 1.25rem; border-radius: 50px; font-size: 0.9rem; color: var(--accent-push);">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Diseñada para <strong style="margin-left: 0.25rem;">Ramón</strong>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Días / Semana</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">4×12</div>
+                    <div class="stat-label">Series × Reps</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">2 RIR</div>
+                    <div class="stat-label">Intensidad</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">90-120s</div>
+                    <div class="stat-label">Descanso</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Week Overview -->
+        <div class="week-overview">
+            <div class="week-day legs" onclick="scrollToDay(0)">
+                <div class="day-num">D1</div>
+                <div class="day-type">Pierna</div>
+            </div>
+            <div class="week-day push" onclick="scrollToDay(1)">
+                <div class="day-num">D2</div>
+                <div class="day-type">Empuje</div>
+            </div>
+            <div class="week-day pull" onclick="scrollToDay(2)">
+                <div class="day-num">D3</div>
+                <div class="day-type">Tracción</div>
+            </div>
+            <div class="week-day legs" onclick="scrollToDay(3)">
+                <div class="day-num">D4</div>
+                <div class="day-type">Pierna</div>
+            </div>
+            <div class="week-day upper" onclick="scrollToDay(4)">
+                <div class="day-num">D5</div>
+                <div class="day-type">Superior</div>
+            </div>
+        </div>
+
+        <!-- Key Notes -->
+        <section class="key-notes">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+                Notas Clave
+            </h2>
+            <div class="notes-grid">
+                <div class="note-card rir">
+                    <h3>
+                        <span class="icon">💪</span>
+                        RIR (Reps in Reserve)
+                    </h3>
+                    <p>Indica cuántas repeticiones podrías haber hecho antes de llegar al fallo muscular. Con <strong>2 RIR</strong>, deberías terminar cada serie pudiendo hacer 2 repeticiones más.</p>
+                </div>
+                <div class="note-card warmup">
+                    <h3>
+                        <span class="icon">🔥</span>
+                        Calentamiento
+                    </h3>
+                    <p>Realiza un calentamiento funcional subiendo progresivamente el peso en los mismos ejercicios hasta llegar al peso de trabajo. Mínimo 2-3 series de calentamiento.</p>
+                </div>
+                <div class="note-card weight">
+                    <h3>
+                        <span class="icon">⚖️</span>
+                        Peso de Trabajo
+                    </h3>
+                    <p>Elige el peso que te permita realizar <strong>12 repeticiones</strong> conservando 2 repeticiones en reserva (2 RIR). Si no llegas a 12, baja el peso.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Days Container -->
+        <div class="days-container">
+            
+            <!-- Day 1: Lower Body -->
+            <div class="day-card legs open">
+                <div class="day-header" onclick="toggleDay(this)">
+                    <div class="day-info">
+                        <div class="day-number">DÍA 1</div>
+                        <div class="day-details">
+                            <h3>Tren Inferior</h3>
+                            <span class="muscles">Pierna y Glúteo</span>
+                        </div>
+                    </div>
+                    <div class="day-meta">
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                            </svg>
+                            4 ejercicios
+                        </div>
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            ~45 min
+                        </div>
+                        <div class="toggle-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="exercise-list">
+                    <div class="exercises-inner">
+                        
+                        <!-- Hack Squat -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Hack squat machine frame -->
+                                    <line x1="10" y1="55" x2="54" y2="55" stroke-width="3"/>
+                                    <line x1="15" y1="55" x2="25" y2="10" stroke-width="2.5"/>
+                                    <line x1="49" y1="55" x2="39" y2="10" stroke-width="2.5"/>
+                                    <!-- Back pad -->
+                                    <rect x="24" y="12" width="16" height="35" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <!-- Person -->
+                                    <circle cx="32" cy="18" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="23" x2="32" y2="35" stroke-width="2.5"/>
+                                    <line x1="32" y1="35" x2="26" y2="48" stroke-width="2.5"/>
+                                    <line x1="32" y1="35" x2="38" y2="48" stroke-width="2.5"/>
+                                    <line x1="26" y1="48" x2="24" y2="55" stroke-width="2"/>
+                                    <line x1="38" y1="48" x2="40" y2="55" stroke-width="2"/>
+                                    <!-- Foot platform -->
+                                    <rect x="18" y="52" width="28" height="4" rx="1" fill="currentColor" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Sentadillas en Hack</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Coloca los pies a la anchura de hombros, baja controlado hasta que los muslos queden paralelos al suelo. Mantén la espalda pegada al respaldo.</p>
+                            </div>
+                        </div>
+
+                        <!-- Dumbbell Romanian Deadlift -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Person standing, bent forward -->
+                                    <circle cx="32" cy="12" r="5" stroke-width="2"/>
+                                    <!-- Torso bent forward -->
+                                    <line x1="32" y1="17" x2="25" y2="35" stroke-width="2.5"/>
+                                    <!-- Legs slightly bent -->
+                                    <line x1="25" y1="35" x2="22" y2="50" stroke-width="2.5"/>
+                                    <line x1="25" y1="35" x2="32" y2="50" stroke-width="2.5"/>
+                                    <!-- Feet -->
+                                    <line x1="22" y1="50" x2="18" y2="52" stroke-width="2"/>
+                                    <line x1="32" y1="50" x2="36" y2="52" stroke-width="2"/>
+                                    <!-- Arms hanging down with dumbbells -->
+                                    <line x1="28" y1="22" x2="22" y2="38" stroke-width="2"/>
+                                    <line x1="30" y1="22" x2="36" y2="38" stroke-width="2"/>
+                                    <!-- Dumbbells -->
+                                    <rect x="18" y="36" width="8" height="5" rx="1.5" fill="currentColor" opacity="0.4"/>
+                                    <rect x="32" y="36" width="8" height="5" rx="1.5" fill="currentColor" opacity="0.4"/>
+                                    <!-- Floor line -->
+                                    <line x1="10" y1="55" x2="54" y2="55" stroke-width="1.5" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Isquiotibial con Mancuerna</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">De pie, mancuernas en las manos. Inclina el torso hacia adelante con espalda recta, rodillas ligeramente flexionadas. Siente el estiramiento en isquiotibiales y sube contrayendo glúteos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Leg Extension -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Machine seat -->
+                                    <rect x="10" y="25" width="20" height="20" rx="3" fill="currentColor" opacity="0.15"/>
+                                    <rect x="8" y="15" width="8" height="25" rx="2" fill="currentColor" opacity="0.1"/>
+                                    <!-- Machine structure -->
+                                    <line x1="30" y1="45" x2="30" y2="55" stroke-width="2"/>
+                                    <line x1="25" y1="55" x2="55" y2="55" stroke-width="2"/>
+                                    <!-- Person sitting -->
+                                    <circle cx="18" cy="20" r="5" stroke-width="2"/>
+                                    <line x1="18" y1="25" x2="20" y2="35" stroke-width="2.5"/>
+                                    <!-- Leg extended -->
+                                    <line x1="20" y1="35" x2="45" y2="28" stroke-width="3"/>
+                                    <line x1="45" y1="28" x2="52" y2="30" stroke-width="2"/>
+                                    <!-- Pad -->
+                                    <rect x="42" y="25" width="12" height="8" rx="2" fill="currentColor" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Extensión de Cuádriceps</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Siéntate con la espalda apoyada, extiende las piernas completamente contrayendo el cuádriceps. Pausa arriba 1 segundo, baja controlado.</p>
+                            </div>
+                        </div>
+
+                        <!-- Abductor Machine -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Machine frame -->
+                                    <rect x="15" y="20" width="34" height="25" rx="3" fill="currentColor" opacity="0.1"/>
+                                    <line x1="20" y1="45" x2="20" y2="55" stroke-width="2"/>
+                                    <line x1="44" y1="45" x2="44" y2="55" stroke-width="2"/>
+                                    <line x1="15" y1="55" x2="49" y2="55" stroke-width="2"/>
+                                    <!-- Person sitting -->
+                                    <circle cx="32" cy="18" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="23" x2="32" y2="32" stroke-width="2.5"/>
+                                    <!-- Legs spread apart -->
+                                    <line x1="32" y1="32" x2="20" y2="42" stroke-width="2.5"/>
+                                    <line x1="32" y1="32" x2="44" y2="42" stroke-width="2.5"/>
+                                    <!-- Pads on legs -->
+                                    <rect x="16" y="38" width="8" height="6" rx="1" fill="currentColor" opacity="0.3"/>
+                                    <rect x="40" y="38" width="8" height="6" rx="1" fill="currentColor" opacity="0.3"/>
+                                    <!-- Arrows indicating movement -->
+                                    <path d="M12 40 L8 40" stroke-width="1.5" stroke-dasharray="2"/>
+                                    <path d="M52 40 L56 40" stroke-width="1.5" stroke-dasharray="2"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Máquina de Abductores</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Mantén la espalda recta, abre las piernas contra las almohadillas de forma controlada. Aprieta en la posición abierta, cierra lentamente.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2: Push -->
+            <div class="day-card push">
+                <div class="day-header" onclick="toggleDay(this)">
+                    <div class="day-info">
+                        <div class="day-number">DÍA 2</div>
+                        <div class="day-details">
+                            <h3>Empuje</h3>
+                            <span class="muscles">Pecho, Tríceps y Hombro</span>
+                        </div>
+                    </div>
+                    <div class="day-meta">
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                            </svg>
+                            6 ejercicios
+                        </div>
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            ~60 min
+                        </div>
+                        <div class="toggle-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="exercise-list">
+                    <div class="exercises-inner">
+                        
+                        <!-- Incline Dumbbell Press -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Incline bench -->
+                                    <polygon points="10,50 10,55 50,55 50,50 35,20 25,20" fill="currentColor" opacity="0.1"/>
+                                    <line x1="10" y1="50" x2="25" y2="20" stroke-width="2"/>
+                                    <line x1="10" y1="55" x2="50" y2="55" stroke-width="2"/>
+                                    <!-- Person -->
+                                    <circle cx="28" cy="18" r="5" stroke-width="2"/>
+                                    <line x1="28" y1="23" x2="32" y2="38" stroke-width="2.5"/>
+                                    <line x1="32" y1="38" x2="38" y2="50" stroke-width="2"/>
+                                    <!-- Arms with dumbbells -->
+                                    <line x1="30" y1="26" x2="18" y2="18" stroke-width="2"/>
+                                    <line x1="30" y1="26" x2="42" y2="18" stroke-width="2"/>
+                                    <!-- Dumbbells -->
+                                    <rect x="12" y="14" width="12" height="5" rx="2" fill="currentColor" opacity="0.4"/>
+                                    <rect x="38" y="14" width="12" height="5" rx="2" fill="currentColor" opacity="0.4"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Press Mancuerna Inclinado</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Banco con inclinación leve (15-20°). Baja las mancuernas hasta que los codos queden por debajo del pecho. Empuja hacia arriba sin bloquear los codos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Dumbbell Fly -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Flat bench -->
+                                    <rect x="12" y="35" width="40" height="8" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <line x1="18" y1="43" x2="18" y2="55" stroke-width="2"/>
+                                    <line x1="46" y1="43" x2="46" y2="55" stroke-width="2"/>
+                                    <!-- Person lying down -->
+                                    <circle cx="32" cy="30" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="35" x2="32" y2="42" stroke-width="2.5"/>
+                                    <!-- Arms spread wide -->
+                                    <line x1="32" y1="35" x2="12" y2="28" stroke-width="2"/>
+                                    <line x1="32" y1="35" x2="52" y2="28" stroke-width="2"/>
+                                    <!-- Dumbbells -->
+                                    <rect x="6" y="24" width="10" height="5" rx="2" fill="currentColor" opacity="0.4"/>
+                                    <rect x="48" y="24" width="10" height="5" rx="2" fill="currentColor" opacity="0.4"/>
+                                    <!-- Arc showing movement -->
+                                    <path d="M16 26 Q32 10 48 26" stroke-width="1" stroke-dasharray="3"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Apertura con Mancuerna (Pecho)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Codos ligeramente flexionados, abre los brazos en arco hasta sentir estiramiento en el pecho. Junta las mancuernas arriba contrayendo el pectoral.</p>
+                            </div>
+                        </div>
+
+                        <!-- Chest Press Machine -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Machine frame -->
+                                    <rect x="8" y="15" width="12" height="35" rx="2" fill="currentColor" opacity="0.1"/>
+                                    <line x1="8" y1="50" x2="8" y2="55" stroke-width="2"/>
+                                    <line x1="4" y1="55" x2="55" y2="55" stroke-width="2"/>
+                                    <!-- Seat -->
+                                    <rect x="12" y="35" width="18" height="10" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <!-- Person -->
+                                    <circle cx="22" cy="26" r="5" stroke-width="2"/>
+                                    <line x1="22" y1="31" x2="22" y2="40" stroke-width="2.5"/>
+                                    <!-- Arms pushing handles -->
+                                    <line x1="24" y1="32" x2="45" y2="32" stroke-width="2"/>
+                                    <line x1="24" y1="36" x2="45" y2="36" stroke-width="2"/>
+                                    <!-- Handles -->
+                                    <rect x="42" y="28" width="8" height="12" rx="2" fill="currentColor" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Press desde Máquina (Pecho)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Ajusta el asiento para que las manijas queden a la altura del pecho. Empuja hacia adelante sin bloquear los codos. Retrae las escápulas.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cable Overhead Tricep Extension -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Cable machine -->
+                                    <rect x="8" y="8" width="8" height="45" rx="2" fill="currentColor" opacity="0.1"/>
+                                    <line x1="8" y1="53" x2="8" y2="58" stroke-width="2"/>
+                                    <!-- Person facing away -->
+                                    <circle cx="35" cy="20" r="5" stroke-width="2"/>
+                                    <line x1="35" y1="25" x2="35" y2="45" stroke-width="2.5"/>
+                                    <line x1="35" y1="45" x2="30" y2="55" stroke-width="2"/>
+                                    <line x1="35" y1="45" x2="40" y2="55" stroke-width="2"/>
+                                    <!-- Arms overhead, bent back -->
+                                    <line x1="35" y1="28" x2="35" y2="15" stroke-width="2"/>
+                                    <line x1="35" y1="15" x2="20" y2="12" stroke-width="2"/>
+                                    <!-- Cable -->
+                                    <line x1="16" y1="12" x2="20" y2="12" stroke-width="1.5" stroke-dasharray="2"/>
+                                    <!-- Handle -->
+                                    <rect x="17" y="9" width="6" height="6" rx="1" fill="currentColor" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Extensión Tríceps Cable (Arriba)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">De espaldas a la polea, un pie adelante para estabilidad. Codos junto a la cabeza, extiende los brazos hacia arriba/adelante. Solo mueven los antebrazos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cable Pushdown -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Cable machine -->
+                                    <rect x="25" y="5" width="14" height="10" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <line x1="32" y1="15" x2="32" y2="25" stroke-width="1.5" stroke-dasharray="2"/>
+                                    <!-- Person -->
+                                    <circle cx="32" cy="28" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="33" x2="32" y2="48" stroke-width="2.5"/>
+                                    <line x1="32" y1="48" x2="27" y2="58" stroke-width="2"/>
+                                    <line x1="32" y1="48" x2="37" y2="58" stroke-width="2"/>
+                                    <!-- Arms pushing down -->
+                                    <line x1="32" y1="36" x2="32" y2="48" stroke-width="2"/>
+                                    <line x1="28" y1="36" x2="28" y2="45" stroke-width="2"/>
+                                    <line x1="36" y1="36" x2="36" y2="45" stroke-width="2"/>
+                                    <!-- Handle/Bar -->
+                                    <rect x="24" y="44" width="16" height="4" rx="1" fill="currentColor" opacity="0.4"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Extensión Tríceps Cable (Abajo)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Codos pegados al cuerpo, empuja la barra hacia abajo extendiendo completamente. Contrae el tríceps arriba, controla la subida.</p>
+                            </div>
+                        </div>
+
+                        <!-- Dumbbell Lateral Raise -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Person standing -->
+                                    <circle cx="32" cy="15" r="6" stroke-width="2"/>
+                                    <line x1="32" y1="21" x2="32" y2="40" stroke-width="2.5"/>
+                                    <line x1="32" y1="40" x2="27" y2="55" stroke-width="2.5"/>
+                                    <line x1="32" y1="40" x2="37" y2="55" stroke-width="2.5"/>
+                                    <!-- Arms raised to sides -->
+                                    <line x1="32" y1="25" x2="12" y2="25" stroke-width="2"/>
+                                    <line x1="32" y1="25" x2="52" y2="25" stroke-width="2"/>
+                                    <!-- Dumbbells -->
+                                    <rect x="6" y="22" width="8" height="6" rx="2" fill="currentColor" opacity="0.4"/>
+                                    <rect x="50" y="22" width="8" height="6" rx="2" fill="currentColor" opacity="0.4"/>
+                                    <!-- Movement arc -->
+                                    <path d="M20 35 Q20 25 12 25" stroke-width="1" stroke-dasharray="2"/>
+                                    <path d="M44 35 Q44 25 52 25" stroke-width="1" stroke-dasharray="2"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Apertura con Mancuerna (Hombro)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">De pie, codos ligeramente flexionados. Eleva los brazos lateralmente hasta la altura de los hombros, con las palmas mirando hacia el suelo. Mantén el torso firme, baja controlado sin balanceo. Enfócate en sentir el deltoides lateral trabajando.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3: Pull -->
+            <div class="day-card pull">
+                <div class="day-header" onclick="toggleDay(this)">
+                    <div class="day-info">
+                        <div class="day-number">DÍA 3</div>
+                        <div class="day-details">
+                            <h3>Tracción</h3>
+                            <span class="muscles">Espalda y Bíceps</span>
+                        </div>
+                    </div>
+                    <div class="day-meta">
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                            </svg>
+                            4 ejercicios
+                        </div>
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            ~45 min
+                        </div>
+                        <div class="toggle-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="exercise-list">
+                    <div class="exercises-inner">
+                        
+                        <!-- Close Grip Lat Pulldown -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Machine top -->
+                                    <rect x="20" y="5" width="24" height="8" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <!-- Cable -->
+                                    <line x1="32" y1="13" x2="32" y2="22" stroke-width="1.5" stroke-dasharray="2"/>
+                                    <!-- Close grip handle -->
+                                    <rect x="26" y="20" width="12" height="6" rx="1" fill="currentColor" opacity="0.4"/>
+                                    <!-- Person -->
+                                    <circle cx="32" cy="32" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="37" x2="32" y2="50" stroke-width="2.5"/>
+                                    <!-- Legs under pad -->
+                                    <line x1="32" y1="50" x2="28" y2="58" stroke-width="2"/>
+                                    <line x1="32" y1="50" x2="36" y2="58" stroke-width="2"/>
+                                    <!-- Thigh pad -->
+                                    <rect x="22" y="47" width="20" height="4" rx="1" fill="currentColor" opacity="0.2"/>
+                                    <!-- Arms pulling down -->
+                                    <line x1="32" y1="37" x2="28" y2="28" stroke-width="2"/>
+                                    <line x1="32" y1="37" x2="36" y2="28" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Jalón Cerrado con Cable (Arriba)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Agarre cerrado (palmas enfrentadas). Tira hacia el pecho llevando los codos hacia atrás y abajo. Aprieta los omóplatos, sube controlado.</p>
+                            </div>
+                        </div>
+
+                        <!-- Seated Cable Row -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Machine/pulley -->
+                                    <rect x="5" y="25" width="10" height="15" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <!-- Cable -->
+                                    <line x1="15" y1="32" x2="30" y2="32" stroke-width="1.5" stroke-dasharray="2"/>
+                                    <!-- Handle -->
+                                    <rect x="28" y="28" width="8" height="8" rx="1" fill="currentColor" opacity="0.4"/>
+                                    <!-- Seat platform -->
+                                    <rect x="35" y="40" width="20" height="5" rx="1" fill="currentColor" opacity="0.15"/>
+                                    <!-- Foot platform -->
+                                    <rect x="20" y="48" width="12" height="4" rx="1" fill="currentColor" opacity="0.2"/>
+                                    <!-- Person sitting -->
+                                    <circle cx="45" cy="28" r="5" stroke-width="2"/>
+                                    <line x1="45" y1="33" x2="45" y2="42" stroke-width="2.5"/>
+                                    <!-- Legs extended -->
+                                    <line x1="45" y1="42" x2="28" y2="48" stroke-width="2"/>
+                                    <!-- Arms pulling -->
+                                    <line x1="43" y1="35" x2="36" y2="32" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Jalón Horizontal (Remo Sentado)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Espalda recta, pecho hacia afuera. Tira del agarre hacia el abdomen bajo, codos cerca del cuerpo. Estira los brazos controlado sin redondear espalda.</p>
+                            </div>
+                        </div>
+
+                        <!-- Reverse Pec Deck -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Machine frame -->
+                                    <rect x="28" y="10" width="8" height="45" rx="2" fill="currentColor" opacity="0.1"/>
+                                    <!-- Seat -->
+                                    <rect x="22" y="35" width="20" height="10" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <!-- Person facing machine -->
+                                    <circle cx="32" cy="25" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="30" x2="32" y2="40" stroke-width="2.5"/>
+                                    <!-- Arms spread back -->
+                                    <line x1="32" y1="32" x2="15" y2="28" stroke-width="2"/>
+                                    <line x1="32" y1="32" x2="49" y2="28" stroke-width="2"/>
+                                    <!-- Handles/pads -->
+                                    <rect x="10" y="24" width="8" height="8" rx="1" fill="currentColor" opacity="0.3"/>
+                                    <rect x="46" y="24" width="8" height="8" rx="1" fill="currentColor" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Peck Deck Inverso (Espalda)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Sentado de cara a la máquina, abre los brazos hacia atrás apretando los omóplatos. Mantén codos ligeramente flexionados. Alternativa: Jalón vertical.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cable Rope Curl -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Cable machine (low pulley) -->
+                                    <rect x="25" y="48" width="14" height="8" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <line x1="32" y1="48" x2="32" y2="38" stroke-width="1.5" stroke-dasharray="2"/>
+                                    <!-- Rope handle -->
+                                    <path d="M28 38 L32 42 L36 38" stroke-width="2" fill="none"/>
+                                    <circle cx="28" cy="36" r="2" fill="currentColor" opacity="0.4"/>
+                                    <circle cx="36" cy="36" r="2" fill="currentColor" opacity="0.4"/>
+                                    <!-- Person -->
+                                    <circle cx="32" cy="15" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="20" x2="32" y2="38" stroke-width="2.5"/>
+                                    <line x1="32" y1="38" x2="27" y2="52" stroke-width="2"/>
+                                    <line x1="32" y1="38" x2="37" y2="52" stroke-width="2"/>
+                                    <!-- Arms curling -->
+                                    <line x1="32" y1="25" x2="28" y2="32" stroke-width="2"/>
+                                    <line x1="32" y1="25" x2="36" y2="32" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Curl con Cable y Cuerda (Bíceps)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Codos pegados al cuerpo, flexiona los brazos llevando la cuerda hacia los hombros. Separa los extremos de la cuerda arriba para mayor contracción.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 4: Lower Body (Repeat) -->
+            <div class="day-card legs">
+                <div class="day-header" onclick="toggleDay(this)">
+                    <div class="day-info">
+                        <div class="day-number">DÍA 4</div>
+                        <div class="day-details">
+                            <h3>Tren Inferior</h3>
+                            <span class="muscles">Pierna y Glúteo (Repite Día 1)</span>
+                        </div>
+                    </div>
+                    <div class="day-meta">
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                            </svg>
+                            4 ejercicios
+                        </div>
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            ~45 min
+                        </div>
+                        <div class="toggle-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="exercise-list">
+                    <div class="exercises-inner">
+                        
+                        <!-- Hack Squat -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="10" y1="55" x2="54" y2="55" stroke-width="3"/>
+                                    <line x1="15" y1="55" x2="25" y2="10" stroke-width="2.5"/>
+                                    <line x1="49" y1="55" x2="39" y2="10" stroke-width="2.5"/>
+                                    <rect x="24" y="12" width="16" height="35" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <circle cx="32" cy="18" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="23" x2="32" y2="35" stroke-width="2.5"/>
+                                    <line x1="32" y1="35" x2="26" y2="48" stroke-width="2.5"/>
+                                    <line x1="32" y1="35" x2="38" y2="48" stroke-width="2.5"/>
+                                    <line x1="26" y1="48" x2="24" y2="55" stroke-width="2"/>
+                                    <line x1="38" y1="48" x2="40" y2="55" stroke-width="2"/>
+                                    <rect x="18" y="52" width="28" height="4" rx="1" fill="currentColor" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Sentadillas en Hack</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Coloca los pies a la anchura de hombros, baja controlado hasta que los muslos queden paralelos al suelo. Mantén la espalda pegada al respaldo.</p>
+                            </div>
+                        </div>
+
+                        <!-- Dumbbell Romanian Deadlift -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <!-- Person standing, bent forward -->
+                                    <circle cx="32" cy="12" r="5" stroke-width="2"/>
+                                    <!-- Torso bent forward -->
+                                    <line x1="32" y1="17" x2="25" y2="35" stroke-width="2.5"/>
+                                    <!-- Legs slightly bent -->
+                                    <line x1="25" y1="35" x2="22" y2="50" stroke-width="2.5"/>
+                                    <line x1="25" y1="35" x2="32" y2="50" stroke-width="2.5"/>
+                                    <!-- Feet -->
+                                    <line x1="22" y1="50" x2="18" y2="52" stroke-width="2"/>
+                                    <line x1="32" y1="50" x2="36" y2="52" stroke-width="2"/>
+                                    <!-- Arms hanging down with dumbbells -->
+                                    <line x1="28" y1="22" x2="22" y2="38" stroke-width="2"/>
+                                    <line x1="30" y1="22" x2="36" y2="38" stroke-width="2"/>
+                                    <!-- Dumbbells -->
+                                    <rect x="18" y="36" width="8" height="5" rx="1.5" fill="currentColor" opacity="0.4"/>
+                                    <rect x="32" y="36" width="8" height="5" rx="1.5" fill="currentColor" opacity="0.4"/>
+                                    <!-- Floor line -->
+                                    <line x1="10" y1="55" x2="54" y2="55" stroke-width="1.5" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Isquiotibial con Mancuerna</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">De pie, mancuernas en las manos. Inclina el torso hacia adelante con espalda recta, rodillas ligeramente flexionadas. Siente el estiramiento en isquiotibiales y sube contrayendo glúteos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Leg Extension -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="10" y="25" width="20" height="20" rx="3" fill="currentColor" opacity="0.15"/>
+                                    <rect x="8" y="15" width="8" height="25" rx="2" fill="currentColor" opacity="0.1"/>
+                                    <line x1="30" y1="45" x2="30" y2="55" stroke-width="2"/>
+                                    <line x1="25" y1="55" x2="55" y2="55" stroke-width="2"/>
+                                    <circle cx="18" cy="20" r="5" stroke-width="2"/>
+                                    <line x1="18" y1="25" x2="20" y2="35" stroke-width="2.5"/>
+                                    <line x1="20" y1="35" x2="45" y2="28" stroke-width="3"/>
+                                    <line x1="45" y1="28" x2="52" y2="30" stroke-width="2"/>
+                                    <rect x="42" y="25" width="12" height="8" rx="2" fill="currentColor" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Extensión de Cuádriceps</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Siéntate con la espalda apoyada, extiende las piernas completamente contrayendo el cuádriceps. Pausa arriba 1 segundo, baja controlado.</p>
+                            </div>
+                        </div>
+
+                        <!-- Abductor Machine -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="15" y="20" width="34" height="25" rx="3" fill="currentColor" opacity="0.1"/>
+                                    <line x1="20" y1="45" x2="20" y2="55" stroke-width="2"/>
+                                    <line x1="44" y1="45" x2="44" y2="55" stroke-width="2"/>
+                                    <line x1="15" y1="55" x2="49" y2="55" stroke-width="2"/>
+                                    <circle cx="32" cy="18" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="23" x2="32" y2="32" stroke-width="2.5"/>
+                                    <line x1="32" y1="32" x2="20" y2="42" stroke-width="2.5"/>
+                                    <line x1="32" y1="32" x2="44" y2="42" stroke-width="2.5"/>
+                                    <rect x="16" y="38" width="8" height="6" rx="1" fill="currentColor" opacity="0.3"/>
+                                    <rect x="40" y="38" width="8" height="6" rx="1" fill="currentColor" opacity="0.3"/>
+                                    <path d="M12 40 L8 40" stroke-width="1.5" stroke-dasharray="2"/>
+                                    <path d="M52 40 L56 40" stroke-width="1.5" stroke-dasharray="2"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Máquina de Abductores</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Mantén la espalda recta, abre las piernas contra las almohadillas de forma controlada. Aprieta en la posición abierta, cierra lentamente.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 5: Upper Body -->
+            <div class="day-card upper">
+                <div class="day-header" onclick="toggleDay(this)">
+                    <div class="day-info">
+                        <div class="day-number">DÍA 5</div>
+                        <div class="day-details">
+                            <h3>Tren Superior</h3>
+                            <span class="muscles">Músculos Antagonistas</span>
+                        </div>
+                    </div>
+                    <div class="day-meta">
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                            </svg>
+                            5 ejercicios
+                        </div>
+                        <div class="meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            ~50 min
+                        </div>
+                        <div class="toggle-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="exercise-list">
+                    <div class="exercises-inner">
+                        
+                        <!-- Incline Dumbbell Press (Chest) -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="10,50 10,55 50,55 50,50 35,20 25,20" fill="currentColor" opacity="0.1"/>
+                                    <line x1="10" y1="50" x2="25" y2="20" stroke-width="2"/>
+                                    <line x1="10" y1="55" x2="50" y2="55" stroke-width="2"/>
+                                    <circle cx="28" cy="18" r="5" stroke-width="2"/>
+                                    <line x1="28" y1="23" x2="32" y2="38" stroke-width="2.5"/>
+                                    <line x1="32" y1="38" x2="38" y2="50" stroke-width="2"/>
+                                    <line x1="30" y1="26" x2="18" y2="18" stroke-width="2"/>
+                                    <line x1="30" y1="26" x2="42" y2="18" stroke-width="2"/>
+                                    <rect x="12" y="14" width="12" height="5" rx="2" fill="currentColor" opacity="0.4"/>
+                                    <rect x="38" y="14" width="12" height="5" rx="2" fill="currentColor" opacity="0.4"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Press Mancuerna Inclinado (Pecho)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Banco con inclinación leve (15-20°). Baja las mancuernas hasta que los codos queden por debajo del pecho. Empuja hacia arriba sin bloquear los codos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Horizontal Cable Row (Back) -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="5" y="25" width="10" height="15" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <line x1="15" y1="32" x2="30" y2="32" stroke-width="1.5" stroke-dasharray="2"/>
+                                    <rect x="28" y="28" width="8" height="8" rx="1" fill="currentColor" opacity="0.4"/>
+                                    <rect x="35" y="40" width="20" height="5" rx="1" fill="currentColor" opacity="0.15"/>
+                                    <rect x="20" y="48" width="12" height="4" rx="1" fill="currentColor" opacity="0.2"/>
+                                    <circle cx="45" cy="28" r="5" stroke-width="2"/>
+                                    <line x1="45" y1="33" x2="45" y2="42" stroke-width="2.5"/>
+                                    <line x1="45" y1="42" x2="28" y2="48" stroke-width="2"/>
+                                    <line x1="43" y1="35" x2="36" y2="32" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Jalón Horizontal (Espalda)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Espalda recta, pecho hacia afuera. Tira del agarre hacia el abdomen bajo, codos cerca del cuerpo. Estira los brazos controlado.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cable Tricep Extension -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="25" y="5" width="14" height="10" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <line x1="32" y1="15" x2="32" y2="25" stroke-width="1.5" stroke-dasharray="2"/>
+                                    <circle cx="32" cy="28" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="33" x2="32" y2="48" stroke-width="2.5"/>
+                                    <line x1="32" y1="48" x2="27" y2="58" stroke-width="2"/>
+                                    <line x1="32" y1="48" x2="37" y2="58" stroke-width="2"/>
+                                    <line x1="32" y1="36" x2="32" y2="48" stroke-width="2"/>
+                                    <line x1="28" y1="36" x2="28" y2="45" stroke-width="2"/>
+                                    <line x1="36" y1="36" x2="36" y2="45" stroke-width="2"/>
+                                    <rect x="24" y="44" width="16" height="4" rx="1" fill="currentColor" opacity="0.4"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Extensiones con Cable (Tríceps)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Codos pegados al cuerpo, empuja la barra hacia abajo extendiendo completamente. Contrae el tríceps abajo, controla la subida.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cable Rope Curl (Biceps) -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="25" y="48" width="14" height="8" rx="2" fill="currentColor" opacity="0.15"/>
+                                    <line x1="32" y1="48" x2="32" y2="38" stroke-width="1.5" stroke-dasharray="2"/>
+                                    <path d="M28 38 L32 42 L36 38" stroke-width="2" fill="none"/>
+                                    <circle cx="28" cy="36" r="2" fill="currentColor" opacity="0.4"/>
+                                    <circle cx="36" cy="36" r="2" fill="currentColor" opacity="0.4"/>
+                                    <circle cx="32" cy="15" r="5" stroke-width="2"/>
+                                    <line x1="32" y1="20" x2="32" y2="38" stroke-width="2.5"/>
+                                    <line x1="32" y1="38" x2="27" y2="52" stroke-width="2"/>
+                                    <line x1="32" y1="38" x2="37" y2="52" stroke-width="2"/>
+                                    <line x1="32" y1="25" x2="28" y2="32" stroke-width="2"/>
+                                    <line x1="32" y1="25" x2="36" y2="32" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Curl con Cable y Cuerda (Bíceps)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">Codos pegados al cuerpo, flexiona los brazos llevando la cuerda hacia los hombros. Separa los extremos arriba para mayor contracción.</p>
+                            </div>
+                        </div>
+
+                        <!-- Dumbbell Lateral Raise (Shoulder) -->
+                        <div class="exercise-item">
+                            <div class="exercise-illustration">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="32" cy="15" r="6" stroke-width="2"/>
+                                    <line x1="32" y1="21" x2="32" y2="40" stroke-width="2.5"/>
+                                    <line x1="32" y1="40" x2="27" y2="55" stroke-width="2.5"/>
+                                    <line x1="32" y1="40" x2="37" y2="55" stroke-width="2.5"/>
+                                    <line x1="32" y1="25" x2="12" y2="25" stroke-width="2"/>
+                                    <line x1="32" y1="25" x2="52" y2="25" stroke-width="2"/>
+                                    <rect x="6" y="22" width="8" height="6" rx="2" fill="currentColor" opacity="0.4"/>
+                                    <rect x="50" y="22" width="8" height="6" rx="2" fill="currentColor" opacity="0.4"/>
+                                    <path d="M20 35 Q20 25 12 25" stroke-width="1" stroke-dasharray="2"/>
+                                    <path d="M44 35 Q44 25 52 25" stroke-width="1" stroke-dasharray="2"/>
+                                </svg>
+                            </div>
+                            <div class="exercise-content">
+                                <h4>Apertura con Mancuerna (Hombro)</h4>
+                                <div class="exercise-specs">
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+                                        4 series
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                                        12 reps
+                                    </span>
+                                    <span class="spec-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        90-120s descanso
+                                    </span>
+                                </div>
+                                <p class="exercise-tip">De pie, codos ligeramente flexionados. Eleva los brazos lateralmente hasta la altura de los hombros, con las palmas mirando hacia el suelo. Mantén el torso firme, baja controlado sin balanceo. Enfócate en sentir el deltoides lateral trabajando.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>💪 Recuerda: Consistencia > Perfección. ¡Cada entrenamiento cuenta!</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleDay(header) {
+            const card = header.parentElement;
+            card.classList.toggle('open');
+        }
+
+        function scrollToDay(index) {
+            const cards = document.querySelectorAll('.day-card');
+            if (cards[index]) {
+                cards[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                cards[index].classList.add('open');
+            }
+        }
+
+        // Open first card by default
+        document.addEventListener('DOMContentLoaded', () => {
+            // First card is already open via the class
+        });
+    </script>
+</body>
+</html>
