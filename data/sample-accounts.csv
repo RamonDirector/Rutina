@@ -1,0 +1,9 @@
+account_id,legal_name,aliases,vat,reg_number,address,country,dc,vas_eligible
+acc-001,ASICS Polska Sp. z o.o.,ASICS PL;ASICS Poland,PL5260001246,KRS0000123456,ul. Marszalkowska 1 00-001 Warszawa,PL,DE,1
+acc-002,Runners World GmbH,RunnersWorld;Runners World Munich,DE811234567,HRB12345,Leopoldstrasse 10 80802 Munchen,DE,DE,1
+acc-003,SportShoes Ltd,SportShoes;Sport Shoes UK,GB123456789,07654321,12 Market Street Manchester M1 1AA,GB,UK,0
+acc-004,Decathlon France SAS,Decathlon FR;Decathlon,FR40123456824,500569405,4 Boulevard de Mons 59650 Villeneuve-d'Ascq,FR,FR,1
+acc-005,eMAG Romania SRL,eMAG;eMAG RO,RO14399840,J40/372/2002,Sos. Virtutii 148 Bucuresti,RO,DE,0
+acc-006,Intersport Schweiz AG,Intersport CH;Intersport Switzerland,CHE116281865,CHE-116.281.865,Bahnhofstrasse 1 8001 Zurich,CH,DE,1
+acc-007,Zalando SE,Zalando,DE260543043,HRB158855B,Valeska-Gert-Strasse 5 10243 Berlin,DE,DE,1
+acc-008,Sportano Sp. z o.o.,Sportano,PL7831822491,KRS0000789012,ul. Glogowska 100 60-001 Poznan,PL,DE,0

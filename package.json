@@ -1,0 +1,30 @@
+{
+  "name": "grey-market-detector",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unauthorized reseller detection & evidence system (POC). Detects ASICS offers from unauthorized resellers on marketplaces, resolves the legal entity behind each offer, and produces defensible evidence.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "run": "tsx run.ts",
+    "scan:sample": "tsx run.ts scan --source sample",
+    "import:accounts": "tsx run.ts import-accounts",
+    "report": "tsx run.ts report",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
